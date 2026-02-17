@@ -1,0 +1,413 @@
+:root{
+  --bg:#070707;
+  --fg:#e8e8e8;
+  --accent:#b72b2b;
+  --muted:#444;
+  --glass: rgba(255,255,255,0.03);
+  --blur: 14px;
+  --btn-h: 64px;
+  --overlay-w: 1200px;
+  --overlay-h: 860px;
+  --suss-fade-duration: 420ms;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{ box-sizing:border-box }
+html,body{ height:100% }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= VIDEO BACKGROUND ================= */
+
+#bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  opacity:.10;
+  pointer-events:none;
+  filter:brightness(.96);
+}
+
+/* ================= BACKGROUND MASKS ================= */
+
+#background-masks{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+
+.mask{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(1);
+  width:90vmax;
+  opacity:0;
+  transition:opacity .08s linear, transform .14s ease;
+  filter:contrast(1.02) saturate(.95) brightness(1.02);
+  will-change:transform, opacity;
+}
+
+.mask.mid{
+  width:44vmax;
+  z-index:1;
+}
+
+.mask.visible{
+  opacity:.8;
+}
+
+.mask.glitch{
+  animation:glitchShift .36s steps(2,end) infinite;
+}
+
+@keyframes glitchShift{
+  0%{ transform:translate(-50%,-50%) scale(1) translateX(0); }
+  20%{ transform:translate(-50%,-50%) scale(1.01) translateX(-6px); }
+  40%{ transform:translate(-50%,-50%) scale(.995) translateX(4px); }
+  60%{ transform:translate(-50%,-50%) scale(1.005) translateX(-2px); }
+  80%{ transform:translate(-50%,-50%) scale(1) translateX(2px); }
+  100%{ transform:translate(-50%,-50%) scale(1) translateX(0); }
+}
+
+/* ================= MAIN / CONTROLS ================= */
+
+#main{
+  position:relative;
+  z-index:5;
+  min-height:100vh;
+}
+
+.controls{
+  position:fixed;
+  left:50%;
+  bottom:28px;
+  transform:translateX(-50%);
+  display:flex;
+  gap:14px;
+  z-index:6;
+  padding:6px;
+}
+
+.btn-box{
+  height:var(--btn-h);
+  min-width:160px;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.04));
+  border:1px solid rgba(255,255,255,.04);
+  border-radius:12px;
+  color:var(--fg);
+  cursor:pointer;
+  font-weight:700;
+  letter-spacing:1px;
+  box-shadow:0 8px 30px rgba(0,0,0,.6);
+  transition:transform .18s ease;
+}
+
+.btn-box:hover{
+  transform:translateY(-3px) scale(1.01);
+}
+
+.btn-box.disabled{
+  background:linear-gradient(180deg,#111,#070707);
+  color:#888;
+  pointer-events:none;
+  transform:none;
+}
+
+/* ================= OVERLAY ================= */
+
+#overlay{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+  backdrop-filter:blur(var(--blur));
+  background:rgba(0,0,0,.78);
+}
+
+#overlay.hidden{
+  display:none;
+}
+
+/* ================= OVERLAY CARD ================= */
+
+#overlay-card{
+  position:relative;
+  width:var(--overlay-w);
+  height:var(--overlay-h);
+  max-width:96vw;
+  max-height:92vh;
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.04);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 30px 90px rgba(0,0,0,.9);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+#overlay-close{
+  position:absolute;
+  right:12px;
+  top:10px;
+  background:none;
+  border:0;
+  color:var(--fg);
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ================= OVERLAY CONTENT ================= */
+
+#overlay-content{
+  flex:1;
+  height:100%;
+  display:flex;
+  gap:18px;
+  padding-top:6px;
+}
+
+/* ================= GENERIC OVERLAYS ================= */
+
+.overlay-sangue{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+.overlay-memoria,
+.overlay-sussurros{
+  width:100%;
+  height:100%;
+  display:flex;
+  gap:18px;
+  padding:8px;
+}
+
+/* ================= SANGUE ================= */
+.sangue-left{
+  width:100%;
+  height:100%;
+  position:relative;
+}
+
+.sangue-download{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:linear-gradient(180deg,var(--accent),#6e1a1a);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:800;
+  border:0;
+  cursor:pointer;
+}
+
+.sangue-spacer{
+  flex:1;
+}
+
+.sangue-input{
+  position:absolute;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+
+  width:90%;
+  max-width:860px;
+
+  display:flex;
+  gap:12px;
+}
+
+.sangue-input input{
+  flex:1;
+  padding:12px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.04);
+  color:var(--fg);
+  outline:none;
+}
+
+
+.sangue-input button{
+  padding:10px 12px;
+  border-radius:8px;
+  border:0;
+  background:var(--muted);
+  color:var(--fg);
+  cursor:pointer;
+}
+
+/* ================= MEMÓRIA ================= */
+
+.overlay-memoria{
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:20px;
+  padding:12px;
+  align-items:stretch;
+}
+
+.memoria-left{
+  position:relative;
+  width:100%;
+  height:100%;
+  padding:18px;
+  background:rgba(0,0,0,0.55);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.memoria-left img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:6px;
+}
+
+/* ================= DIÁRIO ================= */
+
+.diario-container{
+  position:relative;
+  width:100%;
+  height:50%;
+  margin-top:35%;
+  background-image:url('assets/diario.png');
+  background-size:cover;
+  background-position:center;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.diary-slot{
+  position:absolute;
+  width:42%;
+  height:18%;
+  background:rgba(0,0,0,0.32);
+  border-radius:10px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,0.05);
+  backdrop-filter:blur(2px);
+}
+
+.diary-slot.pos-0{ left:6%; top:8%; }
+.diary-slot.pos-1{ right:6%; top:8%; }
+.diary-slot.pos-2{ left:6%; bottom:10%; }
+.diary-slot.pos-3{ right:6%; bottom:10%; }
+
+.diary-slot .date{
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.diary-slot select{
+  width:100%;
+  padding:8px 10px;
+  border-radius:8px;
+  background:transparent;
+  color:var(--fg);
+  border:1px solid rgba(255,255,255,.04);
+}
+
+/* ================= SUSSURROS ================= */
+
+.sussurros-center{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+}
+
+.sussurros-msg{
+  font-size:18px;
+  padding:16px 26px;
+  border-radius:8px;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.03);
+  min-width:540px;
+  max-width:90%;
+  text-align:center;
+  min-height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transform:translateY(8px) scale(.995);
+  transition:
+    opacity var(--suss-fade-duration) ease,
+    transform var(--suss-fade-duration) ease;
+}
+
+.sussurros-msg.show{
+  opacity:1;
+  transform:none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1200px){
+  :root{
+    --overlay-w:96vw;
+    --overlay-h:86vh;
+  }
+}
+
+@media(max-width:880px){
+  .overlay-memoria{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .memoria-left,
+  .diario-container{
+    width:92%;
+  }
+
+  .diary-slot{
+    width:46%;
+  }
+
+  .sussurros-msg{
+    min-width:280px;
+    white-space: pre-line;
+
+  }
+}

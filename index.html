@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Experiência</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- vídeo de fundo com 10% de opacidade -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="assets/static.mp4" type="video/mp4">
+  </video>
+
+  <div id="background-masks" aria-hidden="true">
+    <img id="mask-a" class="mask" src="assets/mask1.png" alt="">
+    <img id="mask-b" class="mask mid" src="assets/mask2.png" alt="">
+    <img id="mask-c" class="mask" src="assets/mask3.png" alt="">
+  </div>
+
+  <main id="main" aria-live="polite">
+    <section class="controls" role="tablist" aria-label="Ações">
+      <button class="btn-box" id="btn-sangue">Sangue</button>
+      <button class="btn-box" id="btn-memoria">Memoria</button>
+      <button class="btn-box" id="btn-sussurros">Sussurros</button>
+    </section>
+  </main>
+  
+
+  <!-- Overlay comum -->
+  <div id="overlay" class="hidden" aria-hidden="true">
+    <div id="overlay-card" role="dialog" aria-modal="true">
+      <button id="overlay-close" aria-label="Fechar">✕</button>
+      <div id="overlay-content" tabindex="0"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
